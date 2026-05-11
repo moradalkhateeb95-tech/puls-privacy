@@ -1,0 +1,1174 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Privacy Policy – Puls</title>
+  <style>
+    :root {
+      --bg:        #0A0A0F;
+      --surface:   #111118;
+      --border:    #1E1E2E;
+      --accent:    #00D4FF;
+      --accent-dim:#0098BB;
+      --text:      #F0F0F5;
+      --text-sec:  #9090A8;
+      --text-muted:#5A5A72;
+      --radius:    14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Header ─────────────────────────────────────────────── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,15,0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-badge {
+      width: 36px; height: 36px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 900; color: var(--bg);
+      box-shadow: 0 0 18px rgba(0,212,255,0.45);
+    }
+
+    .logo-name {
+      font-size: 18px; font-weight: 800;
+      color: var(--text); letter-spacing: 2px;
+    }
+
+    /* ── Language toggle ────────────────────────────────────── */
+    .lang-toggle {
+      display: flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .lang-btn {
+      padding: 7px 18px;
+      font-size: 13px; font-weight: 600;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      transition: all 0.2s;
+      letter-spacing: 0.5px;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    /* ── Layout ─────────────────────────────────────────────── */
+    .page {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 56px 24px 96px;
+    }
+
+    /* ── Content sections ───────────────────────────────────── */
+    .content { display: none; }
+    .content.active { display: block; }
+
+    /* ── Hero ───────────────────────────────────────────────── */
+    .hero {
+      text-align: center;
+      margin-bottom: 56px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-icon {
+      width: 72px; height: 72px;
+      background: linear-gradient(135deg, #0D1520, #1a2a40);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 32px; font-weight: 900; color: var(--accent);
+      margin-bottom: 20px;
+      box-shadow: 0 0 40px rgba(0,212,255,0.15);
+    }
+
+    .hero h1 {
+      font-size: clamp(28px,5vw,38px);
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 span { color: var(--accent); }
+
+    .hero-meta {
+      font-size: 14px;
+      color: var(--text-muted);
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .hero-meta span {
+      display: flex; align-items: center; gap: 6px;
+    }
+
+    /* ── TOC ─────────────────────────────────────────────────── */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 48px;
+    }
+
+    .toc-title {
+      font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .toc ol {
+      padding-left: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 6px 32px;
+    }
+
+    .toc li { font-size: 14px; }
+
+    .toc a {
+      color: var(--text-sec);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .toc a:hover { color: var(--accent); }
+
+    /* ── Sections ────────────────────────────────────────────── */
+    section {
+      margin-bottom: 52px;
+      scroll-margin-top: 80px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-num {
+      width: 32px; height: 32px;
+      background: rgba(0,212,255,0.1);
+      border: 1px solid rgba(0,212,255,0.25);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-size: 20px; font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    h3 {
+      font-size: 15px; font-weight: 700;
+      color: var(--text);
+      margin: 22px 0 8px;
+    }
+
+    p { color: var(--text-sec); margin-bottom: 14px; }
+    p:last-child { margin-bottom: 0; }
+
+    /* ── Data cards ──────────────────────────────────────────── */
+    .data-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .data-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .data-card-icon {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .data-card-title {
+      font-size: 14px; font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .data-card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ── Info boxes ──────────────────────────────────────────── */
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin: 18px 0;
+    }
+
+    .info-box.warn {
+      border-left-color: #F59E0B;
+    }
+
+    .info-box p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-sec);
+    }
+
+    .info-box strong {
+      color: var(--text);
+    }
+
+    /* ── Rights list ─────────────────────────────────────────── */
+    .rights-list {
+      list-style: none;
+      margin-top: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rights-list li {
+      display: flex;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      font-size: 14px;
+      color: var(--text-sec);
+    }
+
+    .rights-list li::before {
+      content: attr(data-icon);
+      font-size: 18px;
+      flex-shrink: 0;
+      line-height: 1.3;
+    }
+
+    .rights-list strong {
+      display: block;
+      color: var(--text);
+      font-weight: 700;
+      margin-bottom: 2px;
+      font-size: 14px;
+    }
+
+    /* ── Table ───────────────────────────────────────────────── */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    thead { background: var(--surface); }
+
+    th {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 12px 16px;
+      color: var(--text-sec);
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: rgba(255,255,255,0.015); }
+
+    td strong { color: var(--text); font-weight: 600; }
+
+    /* ── Contact card ─────────────────────────────────────────── */
+    .contact-card {
+      background: linear-gradient(135deg, rgba(0,212,255,0.06), rgba(0,212,255,0.02));
+      border: 1px solid rgba(0,212,255,0.2);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      margin-top: 18px;
+    }
+
+    .contact-icon {
+      width: 44px; height: 44px;
+      background: rgba(0,212,255,0.12);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .contact-title {
+      font-size: 16px; font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .contact-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .contact-email {
+      display: inline-block;
+      padding: 9px 18px;
+      background: var(--accent);
+      color: var(--bg);
+      border-radius: 8px;
+      font-size: 14px; font-weight: 700;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .contact-email:hover { opacity: 0.85; }
+
+    /* ── Footer ──────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* ── Responsive ──────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .data-grid { grid-template-columns: 1fr 1fr; }
+      .toc ol { grid-template-columns: 1fr; }
+      .contact-card { flex-direction: column; }
+      header { padding: 0 16px; }
+      .page { padding: 36px 16px 72px; }
+    }
+
+    @media (max-width: 380px) {
+      .data-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════ HEADER -->
+<header>
+  <a class="logo" href="#">
+    <div class="logo-badge">P</div>
+    <span class="logo-name">PULS</span>
+  </a>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('en')" id="btn-en">EN</button>
+    <button class="lang-btn"        onclick="setLang('sv')" id="btn-sv">SV</button>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════════════════ ENGLISH -->
+<div id="content-en" class="content active">
+<div class="page">
+
+  <div class="hero">
+    <div class="hero-icon">P</div>
+    <h1>Privacy <span>Policy</span></h1>
+    <p style="color:var(--text-muted);font-size:15px;margin-top:8px;">
+      We respect your privacy and are committed to protecting your personal data.
+    </p>
+    <div class="hero-meta">
+      <span>🏢 Puls AI</span>
+      <span>📅 May 2026</span>
+      <span>🌍 GDPR Compliant</span>
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Table of Contents</div>
+    <ol>
+      <li><a href="#en-who">Who We Are</a></li>
+      <li><a href="#en-collect">Data We Collect</a></li>
+      <li><a href="#en-use">How We Use Your Data</a></li>
+      <li><a href="#en-ai">Claude AI &amp; Analysis</a></li>
+      <li><a href="#en-storage">Data Storage</a></li>
+      <li><a href="#en-sharing">Data Sharing</a></li>
+      <li><a href="#en-retention">Data Retention</a></li>
+      <li><a href="#en-rights">Your Rights</a></li>
+      <li><a href="#en-security">Security</a></li>
+      <li><a href="#en-children">Children</a></li>
+      <li><a href="#en-changes">Policy Changes</a></li>
+      <li><a href="#en-contact">Contact Us</a></li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <section id="en-who">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <h2>Who We Are</h2>
+    </div>
+    <p>
+      <strong>Puls AI</strong> ("we", "us", "our") operates the Puls mobile application, an AI-powered personal fitness trainer available on iOS and Android. This Privacy Policy explains how we collect, use, store, and protect your personal information when you use our app.
+    </p>
+    <p>
+      We act as the <strong>data controller</strong> under the EU General Data Protection Regulation (GDPR) and applicable Swedish data protection law. By using Puls, you agree to the practices described in this policy.
+    </p>
+    <div class="info-box">
+      <p><strong>Contact:</strong> For all privacy inquiries, write to <a href="mailto:support@getpuls.app" style="color:var(--accent);">support@getpuls.app</a>. We respond within 72 hours on business days.</p>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section id="en-collect">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <h2>Data We Collect</h2>
+    </div>
+    <p>We only collect data that is necessary to provide and improve our services. We never sell your personal data.</p>
+
+    <div class="data-grid">
+      <div class="data-card">
+        <div class="data-card-icon">📧</div>
+        <div class="data-card-title">Account Data</div>
+        <div class="data-card-desc">Email address and display name when you create an account.</div>
+      </div>
+      <div class="data-card">
+        <div class="data-card-icon">📸</div>
+        <div class="data-card-title">Photos &amp; Images</div>
+        <div class="data-card-desc">Body scan photos and food photos you upload for AI analysis.</div>
+      </div>
+      <div class="data-card">
+        <div class="data-card-icon">💪</div>
+        <div class="data-card-title">Fitness Data</div>
+        <div class="data-card-desc">Workout logs, exercise sets, reps, duration, and weekly activity.</div>
+      </div>
+      <div class="data-card">
+        <div class="data-card-icon">🍎</div>
+        <div class="data-card-title">Nutrition Data</div>
+        <div class="data-card-desc">Food scan results, calorie logs, macronutrient tracking.</div>
+      </div>
+      <div class="data-card">
+        <div class="data-card-icon">👤</div>
+        <div class="data-card-title">Profile Data</div>
+        <div class="data-card-desc">Age, weight, height, fitness goal, experience level, and equipment.</div>
+      </div>
+      <div class="data-card">
+        <div class="data-card-icon">📱</div>
+        <div class="data-card-title">Device Data</div>
+        <div class="data-card-desc">Device type, OS version, app version, and crash diagnostics.</div>
+      </div>
+    </div>
+
+    <h3>Data We Do NOT Collect</h3>
+    <p>We do not collect your precise GPS location, contacts, payment card numbers (handled by Apple/Google), health records from third-party sources, or any biometric identifiers beyond what you voluntarily submit.</p>
+  </section>
+
+  <!-- 3 -->
+  <section id="en-use">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <h2>How We Use Your Data</h2>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Purpose</th>
+            <th>Data Used</th>
+            <th>Legal Basis (GDPR)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Provide the app</strong> — workouts, nutrition tracking, body scanning</td>
+            <td>All data you provide</td>
+            <td>Contract performance</td>
+          </tr>
+          <tr>
+            <td><strong>AI-generated plans</strong> — personalised workout and nutrition recommendations</td>
+            <td>Profile, fitness &amp; nutrition data</td>
+            <td>Contract performance</td>
+          </tr>
+          <tr>
+            <td><strong>Body &amp; food analysis</strong> — AI physique and nutritional breakdown</td>
+            <td>Photos you upload</td>
+            <td>Explicit consent</td>
+          </tr>
+          <tr>
+            <td><strong>Account management</strong> — authentication, password reset</td>
+            <td>Email address</td>
+            <td>Contract performance</td>
+          </tr>
+          <tr>
+            <td><strong>App improvement</strong> — crash reporting, performance analytics</td>
+            <td>Device &amp; usage data (anonymised)</td>
+            <td>Legitimate interest</td>
+          </tr>
+          <tr>
+            <td><strong>Customer support</strong> — responding to your enquiries</td>
+            <td>Email, issue description</td>
+            <td>Legitimate interest</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section id="en-ai">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <h2>Claude AI &amp; AI Analysis</h2>
+    </div>
+    <p>
+      Puls uses <strong>Anthropic's Claude AI</strong> to power body analysis, food scanning, and personalised workout plan generation. When you request an AI analysis, relevant data (such as your photo, profile stats, or food image) is sent securely to Anthropic's API for processing.
+    </p>
+
+    <div class="info-box warn">
+      <p><strong>Important:</strong> Photos and data sent to Claude AI are processed to generate your results and are not used to train Anthropic's models under our API agreement. Data is transmitted over encrypted TLS connections.</p>
+    </div>
+
+    <h3>What is sent to Claude AI</h3>
+    <p>Body scan and food photos (only when you tap "Analyse"), your fitness profile (age, weight, height, goal, level), and contextual workout history needed to generate personalised plans.</p>
+
+    <h3>What is NOT sent</h3>
+    <p>Your email address, account credentials, payment information, or any data unrelated to the specific analysis you request.</p>
+
+    <p>
+      Anthropic processes data as a <strong>data processor</strong> on our behalf. Their data handling is governed by Anthropic's Privacy Policy at <a href="https://www.anthropic.com/privacy" style="color:var(--accent);" target="_blank">anthropic.com/privacy</a>.
+    </p>
+  </section>
+
+  <!-- 5 -->
+  <section id="en-storage">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <h2>Data Storage &amp; Firebase</h2>
+    </div>
+    <p>
+      Your account and fitness data are stored in <strong>Google Firebase</strong> (Firestore database and Firebase Authentication), operated by Google LLC. Firebase servers used by our project are located in the <strong>United States</strong>.
+    </p>
+
+    <div class="info-box">
+      <p><strong>International transfers:</strong> Transferring data to the US is carried out under Google's Standard Contractual Clauses (SCCs) approved by the European Commission, ensuring GDPR-equivalent protection.</p>
+    </div>
+
+    <h3>What is stored in Firebase</h3>
+    <p>Your user account (UID, email, display name), fitness profile and goals, workout history and logs, meal logs and nutrition summaries. Photos are processed in memory during AI analysis and are <strong>not</strong> permanently stored in our databases.</p>
+
+    <h3>Local device storage</h3>
+    <p>Some data (language preference, cached workout plans, progress photos you choose to save) is stored locally on your device using the device's secure storage. This data remains on your device and is not synced to our servers unless you explicitly upload it.</p>
+
+    <p>
+      Google's privacy practices are described at <a href="https://firebase.google.com/support/privacy" style="color:var(--accent);" target="_blank">firebase.google.com/support/privacy</a>.
+    </p>
+  </section>
+
+  <!-- 6 -->
+  <section id="en-sharing">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <h2>Data Sharing</h2>
+    </div>
+    <p>We <strong>never sell, rent, or trade</strong> your personal data. We share data only in the following limited circumstances:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Recipient</th><th>Purpose</th><th>Data Shared</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Anthropic (Claude AI)</strong></td>
+            <td>AI analysis and plan generation</td>
+            <td>Photos &amp; profile data (per request)</td>
+          </tr>
+          <tr>
+            <td><strong>Google Firebase</strong></td>
+            <td>Authentication &amp; database hosting</td>
+            <td>Account &amp; fitness data</td>
+          </tr>
+          <tr>
+            <td><strong>Apple / Google</strong></td>
+            <td>In-app purchase processing</td>
+            <td>Transaction confirmation only</td>
+          </tr>
+          <tr>
+            <td><strong>Legal authorities</strong></td>
+            <td>Only if required by law or court order</td>
+            <td>Minimum required by law</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section id="en-retention">
+    <div class="section-header">
+      <div class="section-num">7</div>
+      <h2>Data Retention</h2>
+    </div>
+    <p>We retain your data only as long as necessary to provide the service or as required by law.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Data Type</th><th>Retention Period</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Account data</strong></td><td>Until account deletion + 30 days</td></tr>
+          <tr><td><strong>Workout &amp; nutrition logs</strong></td><td>Until account deletion</td></tr>
+          <tr><td><strong>Photos sent for AI analysis</strong></td><td>Not stored — processed transiently</td></tr>
+          <tr><td><strong>Progress photos (local)</strong></td><td>Stored on your device; deleted when you remove them</td></tr>
+          <tr><td><strong>Crash &amp; diagnostic logs</strong></td><td>90 days, anonymised</td></tr>
+          <tr><td><strong>Support emails</strong></td><td>2 years from last contact</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:16px;">After account deletion, your data is permanently erased from our servers within <strong>30 days</strong>. Backups are fully purged within <strong>90 days</strong>.</p>
+  </section>
+
+  <!-- 8 -->
+  <section id="en-rights">
+    <div class="section-header">
+      <div class="section-num">8</div>
+      <h2>Your Rights</h2>
+    </div>
+    <p>Under GDPR and Swedish data protection law, you have the following rights regarding your personal data:</p>
+
+    <ul class="rights-list">
+      <li data-icon="👁️">
+        <div><strong>Right of Access</strong>Request a copy of all personal data we hold about you.</div>
+      </li>
+      <li data-icon="✏️">
+        <div><strong>Right to Rectification</strong>Correct inaccurate or incomplete data at any time in your profile settings.</div>
+      </li>
+      <li data-icon="🗑️">
+        <div><strong>Right to Erasure ("Right to be Forgotten")</strong>Delete your account and all associated data via Settings → Sign Out, or by emailing us. We will erase your data within 30 days.</div>
+      </li>
+      <li data-icon="📦">
+        <div><strong>Right to Data Portability</strong>Request an export of your fitness and nutrition data in a machine-readable format (JSON).</div>
+      </li>
+      <li data-icon="⛔">
+        <div><strong>Right to Object</strong>Object to processing based on legitimate interest, such as analytics. Contact us to opt out.</div>
+      </li>
+      <li data-icon="🔒">
+        <div><strong>Right to Restrict Processing</strong>Request that we limit processing of your data in certain circumstances.</div>
+      </li>
+      <li data-icon="↩️">
+        <div><strong>Right to Withdraw Consent</strong>Where processing is based on consent (e.g., photo analysis), withdraw it at any time without affecting prior processing.</div>
+      </li>
+      <li data-icon="🏛️">
+        <div><strong>Right to Lodge a Complaint</strong>Lodge a complaint with the Swedish Authority for Privacy Protection (IMY) at <a href="https://www.imy.se" style="color:var(--accent);" target="_blank">imy.se</a>.</div>
+      </li>
+    </ul>
+
+    <div class="info-box" style="margin-top:22px;">
+      <p>To exercise any of these rights, email <a href="mailto:support@getpuls.app" style="color:var(--accent);">support@getpuls.app</a> with "Data Request" in the subject line. We will respond within <strong>30 days</strong> as required by GDPR.</p>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section id="en-security">
+    <div class="section-header">
+      <div class="section-num">9</div>
+      <h2>Security</h2>
+    </div>
+    <p>We take data security seriously and implement industry-standard measures:</p>
+    <p>All data in transit is encrypted with <strong>TLS 1.2+</strong>. Data at rest is encrypted using AES-256 via Firebase's built-in encryption. Authentication tokens are stored in the device's secure keychain. We conduct regular security reviews and promptly address vulnerabilities.</p>
+    <p>In the event of a data breach that affects your rights, we will notify you and the relevant supervisory authority within 72 hours of becoming aware, as required by GDPR Article 33.</p>
+  </section>
+
+  <!-- 10 -->
+  <section id="en-children">
+    <div class="section-header">
+      <div class="section-num">10</div>
+      <h2>Children's Privacy</h2>
+    </div>
+    <p>
+      Puls is not intended for children under the age of <strong>16</strong>. We do not knowingly collect personal data from anyone under 16. If you believe a child has provided us with personal data, contact us immediately at <a href="mailto:support@getpuls.app" style="color:var(--accent);">support@getpuls.app</a> and we will delete the information promptly.
+    </p>
+  </section>
+
+  <!-- 11 -->
+  <section id="en-changes">
+    <div class="section-header">
+      <div class="section-num">11</div>
+      <h2>Changes to This Policy</h2>
+    </div>
+    <p>
+      We may update this Privacy Policy from time to time to reflect changes in our practices or for legal reasons. When we make material changes, we will notify you via an in-app notification and update the "Last Updated" date at the top of this page.
+    </p>
+    <p>
+      Your continued use of Puls after changes take effect constitutes acceptance of the updated policy. We encourage you to review this page periodically.
+    </p>
+  </section>
+
+  <!-- 12 -->
+  <section id="en-contact">
+    <div class="section-header">
+      <div class="section-num">12</div>
+      <h2>Contact Us</h2>
+    </div>
+    <p>For any questions, requests, or concerns about this Privacy Policy or our data practices, please reach out:</p>
+    <div class="contact-card">
+      <div class="contact-icon">✉️</div>
+      <div>
+        <div class="contact-title">Puls AI — Privacy Team</div>
+        <div class="contact-sub">We respond to all privacy enquiries within 72 hours on business days.</div>
+        <a class="contact-email" href="mailto:support@getpuls.app">support@getpuls.app</a>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /.page -->
+</div><!-- /#content-en -->
+
+
+<!-- ══════════════════════════════════════════════════════════ SWEDISH -->
+<div id="content-sv" class="content">
+<div class="page">
+
+  <div class="hero">
+    <div class="hero-icon">P</div>
+    <h1>Integritets<span>policy</span></h1>
+    <p style="color:var(--text-muted);font-size:15px;margin-top:8px;">
+      Vi respekterar din integritet och är engagerade i att skydda dina personuppgifter.
+    </p>
+    <div class="hero-meta">
+      <span>🏢 Puls AI</span>
+      <span>📅 Maj 2026</span>
+      <span>🌍 GDPR-kompatibel</span>
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Innehållsförteckning</div>
+    <ol>
+      <li><a href="#sv-who">Vem vi är</a></li>
+      <li><a href="#sv-collect">Data vi samlar in</a></li>
+      <li><a href="#sv-use">Hur vi använder din data</a></li>
+      <li><a href="#sv-ai">Claude AI &amp; analys</a></li>
+      <li><a href="#sv-storage">Datalagring</a></li>
+      <li><a href="#sv-sharing">Datadelning</a></li>
+      <li><a href="#sv-retention">Lagringstid</a></li>
+      <li><a href="#sv-rights">Dina rättigheter</a></li>
+      <li><a href="#sv-security">Säkerhet</a></li>
+      <li><a href="#sv-children">Barn</a></li>
+      <li><a href="#sv-changes">Policyändringar</a></li>
+      <li><a href="#sv-contact">Kontakta oss</a></li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <section id="sv-who">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <h2>Vem vi är</h2>
+    </div>
+    <p>
+      <strong>Puls AI</strong> ("vi", "oss", "vår") driver mobilapplikationen Puls, en AI-driven personlig fitnesströanare tillgänglig för iOS och Android. Denna integritetspolicy förklarar hur vi samlar in, använder, lagrar och skyddar dina personuppgifter när du använder vår app.
+    </p>
+    <p>
+      Vi agerar som <strong>personuppgiftsansvarig</strong> enligt EU:s dataskyddsförordning (GDPR) och tillämplig svensk dataskyddslagstiftning. Genom att använda Puls godkänner du de metoder som beskrivs i denna policy.
+    </p>
+    <div class="info-box">
+      <p><strong>Kontakt:</strong> För alla integritetsfrågor, skriv till <a href="mailto:support@getpuls.app" style="color:var(--accent);">support@getpuls.app</a>. Vi svarar inom 72 timmar på vardagar.</p>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section id="sv-collect">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <h2>Data vi samlar in</h2>
+    </div>
+    <p>Vi samlar endast in data som är nödvändig för att tillhandahålla och förbättra våra tjänster. Vi säljer aldrig dina personuppgifter.</p>
+
+    <div class="data-grid">
+      <div class="data-card">
+        <div class="data-card-icon">📧</div>
+        <div class="data-card-title">Kontouppgifter</div>
+        <div class="data-card-desc">E-postadress och visningsnamn när du skapar ett konto.</div>
+      </div>
+      <div class="data-card">
+        <div class="data-card-icon">📸</div>
+        <div class="data-card-title">Foton &amp; bilder</div>
+        <div class="data-card-desc">Kroppsskanningsfoton och matfoton som du laddar upp för AI-analys.</div>
+      </div>
+      <div class="data-card">
+        <div class="data-card-icon">💪</div>
+        <div class="data-card-title">Fitnessdata</div>
+        <div class="data-card-desc">Träningsloggar, övningar, set, reps, varaktighet och veckoaktivitet.</div>
+      </div>
+      <div class="data-card">
+        <div class="data-card-icon">🍎</div>
+        <div class="data-card-title">Nutritionsdata</div>
+        <div class="data-card-desc">Matskanningsresultat, kaloriloggar och makronäringsämnesspårning.</div>
+      </div>
+      <div class="data-card">
+        <div class="data-card-icon">👤</div>
+        <div class="data-card-title">Profildata</div>
+        <div class="data-card-desc">Ålder, vikt, längd, träningsmål, erfarenhetsnivå och utrustning.</div>
+      </div>
+      <div class="data-card">
+        <div class="data-card-icon">📱</div>
+        <div class="data-card-title">Enhetsdata</div>
+        <div class="data-card-desc">Enhetstyp, OS-version, appversion och kraschdiagnostik.</div>
+      </div>
+    </div>
+
+    <h3>Data vi INTE samlar in</h3>
+    <p>Vi samlar inte in din exakta GPS-position, kontakter, betalkortnummer (hanteras av Apple/Google), journaler från tredjepartskällor eller biometriska identifierare utöver det du frivilligt skickar in.</p>
+  </section>
+
+  <!-- 3 -->
+  <section id="sv-use">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <h2>Hur vi använder din data</h2>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Ändamål</th>
+            <th>Data som används</th>
+            <th>Rättslig grund (GDPR)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Tillhandahålla appen</strong> — träning, nutritionsspårning, kroppsskanning</td>
+            <td>All data du tillhandahåller</td>
+            <td>Avtalsprestanda</td>
+          </tr>
+          <tr>
+            <td><strong>AI-genererade planer</strong> — personliga tränings- och nutritionsrekommendationer</td>
+            <td>Profil-, fitness- och nutritionsdata</td>
+            <td>Avtalsprestanda</td>
+          </tr>
+          <tr>
+            <td><strong>Kropps- och matanalys</strong> — AI-fysiqueanalys och nutritionsuppdelning</td>
+            <td>Foton du laddar upp</td>
+            <td>Uttryckligt samtycke</td>
+          </tr>
+          <tr>
+            <td><strong>Kontohantering</strong> — autentisering, lösenordsåterställning</td>
+            <td>E-postadress</td>
+            <td>Avtalsprestanda</td>
+          </tr>
+          <tr>
+            <td><strong>Appförbättring</strong> — kraschrapportering, prestandaanalys</td>
+            <td>Enhets- och användningsdata (anonymiserad)</td>
+            <td>Berättigat intresse</td>
+          </tr>
+          <tr>
+            <td><strong>Kundsupport</strong> — svar på dina förfrågningar</td>
+            <td>E-post, ärendebeskrivning</td>
+            <td>Berättigat intresse</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section id="sv-ai">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <h2>Claude AI &amp; AI-analys</h2>
+    </div>
+    <p>
+      Puls använder <strong>Anthropics Claude AI</strong> för att driva kroppsanalys, matskanning och personlig träningsplangenerering. När du begär en AI-analys skickas relevant data (till exempel ditt foto, profilstatistik eller matbild) säkert till Anthropics API för bearbetning.
+    </p>
+
+    <div class="info-box warn">
+      <p><strong>Viktigt:</strong> Foton och data som skickas till Claude AI bearbetas för att generera dina resultat och används inte för att träna Anthropics modeller enligt vårt API-avtal. Data överförs via krypterade TLS-anslutningar.</p>
+    </div>
+
+    <h3>Vad som skickas till Claude AI</h3>
+    <p>Kroppsskanning- och matfoton (endast när du trycker "Analysera"), din fitnessprofil (ålder, vikt, längd, mål, nivå) och kontextuell träningshistorik som behövs för att generera personliga planer.</p>
+
+    <h3>Vad som INTE skickas</h3>
+    <p>Din e-postadress, kontouppgifter, betalningsinformation eller data som inte är relaterad till den specifika analys du begär.</p>
+
+    <p>
+      Anthropic behandlar data som ett <strong>personuppgiftsbiträde</strong> på våra vägnar. Deras datahantering regleras av Anthropics integritetspolicy på <a href="https://www.anthropic.com/privacy" style="color:var(--accent);" target="_blank">anthropic.com/privacy</a>.
+    </p>
+  </section>
+
+  <!-- 5 -->
+  <section id="sv-storage">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <h2>Datalagring &amp; Firebase</h2>
+    </div>
+    <p>
+      Dina konto- och fitnessdata lagras i <strong>Google Firebase</strong> (Firestore-databas och Firebase Authentication), drivs av Google LLC. Firebase-servrar som används av vårt projekt finns i <strong>USA</strong>.
+    </p>
+
+    <div class="info-box">
+      <p><strong>Internationella överföringar:</strong> Dataöverföring till USA sker under Googles standardavtalsklausuler (SCC) godkända av Europeiska kommissionen, vilket säkerställer GDPR-likvärdig protection.</p>
+    </div>
+
+    <h3>Vad som lagras i Firebase</h3>
+    <p>Ditt användarkonto (UID, e-post, visningsnamn), fitnessprofil och mål, träningshistorik och loggar, måltidsloggar och nutritionssammanfattningar. Foton bearbetas i minnet under AI-analys och <strong>lagras inte</strong> permanent i våra databaser.</p>
+
+    <h3>Lokal enhetslagring</h3>
+    <p>Viss data (språkinställning, cachade träningsplaner, framstegsfoton du väljer att spara) lagras lokalt på din enhet med enhetens säkra lagring. Denna data stannar på din enhet och synkroniseras inte med våra servrar om du inte uttryckligen laddar upp den.</p>
+
+    <p>
+      Googles integritetspraxis beskrivs på <a href="https://firebase.google.com/support/privacy" style="color:var(--accent);" target="_blank">firebase.google.com/support/privacy</a>.
+    </p>
+  </section>
+
+  <!-- 6 -->
+  <section id="sv-sharing">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <h2>Datadelning</h2>
+    </div>
+    <p>Vi <strong>säljer, hyr ut eller handlar aldrig</strong> med dina personuppgifter. Vi delar data endast i följande begränsade fall:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Mottagare</th><th>Ändamål</th><th>Data som delas</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Anthropic (Claude AI)</strong></td>
+            <td>AI-analys och plangenerering</td>
+            <td>Foton &amp; profildata (per begäran)</td>
+          </tr>
+          <tr>
+            <td><strong>Google Firebase</strong></td>
+            <td>Autentisering &amp; databashosting</td>
+            <td>Konto- &amp; fitnessdata</td>
+          </tr>
+          <tr>
+            <td><strong>Apple / Google</strong></td>
+            <td>Köphantering i appen</td>
+            <td>Enbart transaktionsbekräftelse</td>
+          </tr>
+          <tr>
+            <td><strong>Rättsliga myndigheter</strong></td>
+            <td>Endast om krävs enligt lag eller domstolsbeslut</td>
+            <td>Minimum som krävs enligt lag</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section id="sv-retention">
+    <div class="section-header">
+      <div class="section-num">7</div>
+      <h2>Lagringstid</h2>
+    </div>
+    <p>Vi behåller dina uppgifter endast så länge som nödvändigt för att tillhandahålla tjänsten eller enligt lag.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Datatyp</th><th>Lagringstid</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Kontodata</strong></td><td>Tills kontot raderas + 30 dagar</td></tr>
+          <tr><td><strong>Tränings- &amp; nutritionsloggar</strong></td><td>Tills kontot raderas</td></tr>
+          <tr><td><strong>Foton för AI-analys</strong></td><td>Lagras inte — bearbetas transiently</td></tr>
+          <tr><td><strong>Framstegsfoton (lokalt)</strong></td><td>Lagras på din enhet; raderas när du tar bort dem</td></tr>
+          <tr><td><strong>Krasch- &amp; diagnostikloggar</strong></td><td>90 dagar, anonymiserade</td></tr>
+          <tr><td><strong>Support-e-post</strong></td><td>2 år från senaste kontakt</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:16px;">Efter kontoradering raderas dina uppgifter permanent från våra servrar inom <strong>30 dagar</strong>. Säkerhetskopior rensas helt inom <strong>90 dagar</strong>.</p>
+  </section>
+
+  <!-- 8 -->
+  <section id="sv-rights">
+    <div class="section-header">
+      <div class="section-num">8</div>
+      <h2>Dina rättigheter</h2>
+    </div>
+    <p>Enligt GDPR och svensk dataskyddslagstiftning har du följande rättigheter avseende dina personuppgifter:</p>
+
+    <ul class="rights-list">
+      <li data-icon="👁️">
+        <div><strong>Rätt till tillgång</strong>Begär en kopia av alla personuppgifter vi har om dig.</div>
+      </li>
+      <li data-icon="✏️">
+        <div><strong>Rätt till rättelse</strong>Rätta felaktiga eller ofullständiga uppgifter när som helst i dina profilinställningar.</div>
+      </li>
+      <li data-icon="🗑️">
+        <div><strong>Rätt till radering ("rätten att bli glömd")</strong>Radera ditt konto och all tillhörande data via Inställningar → Logga ut, eller genom att e-posta oss. Vi raderar dina uppgifter inom 30 dagar.</div>
+      </li>
+      <li data-icon="📦">
+        <div><strong>Rätt till dataportabilitet</strong>Begär en export av din fitness- och nutritionsdata i maskinläsbart format (JSON).</div>
+      </li>
+      <li data-icon="⛔">
+        <div><strong>Rätt att invända</strong>Invända mot behandling baserad på berättigat intresse, till exempel analys. Kontakta oss för att avsäga dig.</div>
+      </li>
+      <li data-icon="🔒">
+        <div><strong>Rätt till begränsning av behandling</strong>Begär att vi begränsar behandlingen av dina uppgifter i vissa situationer.</div>
+      </li>
+      <li data-icon="↩️">
+        <div><strong>Rätt att återkalla samtycke</strong>När behandlingen baseras på samtycke (t.ex. fotoanalys), återkalla det när som helst utan att påverka tidigare behandling.</div>
+      </li>
+      <li data-icon="🏛️">
+        <div><strong>Rätt att lämna klagomål</strong>Lämna ett klagomål till Integritetsskyddsmyndigheten (IMY) på <a href="https://www.imy.se" style="color:var(--accent);" target="_blank">imy.se</a>.</div>
+      </li>
+    </ul>
+
+    <div class="info-box" style="margin-top:22px;">
+      <p>För att utöva någon av dessa rättigheter, e-posta <a href="mailto:support@getpuls.app" style="color:var(--accent);">support@getpuls.app</a> med "Databegäran" i ämnesraden. Vi svarar inom <strong>30 dagar</strong> enligt GDPR.</p>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section id="sv-security">
+    <div class="section-header">
+      <div class="section-num">9</div>
+      <h2>Säkerhet</h2>
+    </div>
+    <p>Vi tar datasäkerhet på allvar och implementerar branschstandardåtgärder:</p>
+    <p>All data under överföring krypteras med <strong>TLS 1.2+</strong>. Data i vila krypteras med AES-256 via Firebases inbyggda kryptering. Autentiseringstokens lagras i enhetens säkra nyckelring. Vi genomför regelbundna säkerhetsgranskningar och åtgärdar sårbarheter omgående.</p>
+    <p>Vid en dataintrång som påverkar dina rättigheter kommer vi att meddela dig och relevant tillsynsmyndighet inom 72 timmar från det att vi fått kännedom om det, i enlighet med GDPR artikel 33.</p>
+  </section>
+
+  <!-- 10 -->
+  <section id="sv-children">
+    <div class="section-header">
+      <div class="section-num">10</div>
+      <h2>Barns integritet</h2>
+    </div>
+    <p>
+      Puls är inte avsedd för barn under <strong>16 år</strong>. Vi samlar inte medvetet in personuppgifter från någon under 16. Om du tror att ett barn har lämnat personuppgifter till oss, kontakta oss omedelbart på <a href="mailto:support@getpuls.app" style="color:var(--accent);">support@getpuls.app</a> och vi raderar informationen omgående.
+    </p>
+  </section>
+
+  <!-- 11 -->
+  <section id="sv-changes">
+    <div class="section-header">
+      <div class="section-num">11</div>
+      <h2>Ändringar av denna policy</h2>
+    </div>
+    <p>
+      Vi kan uppdatera denna integritetspolicy från tid till annan för att spegla förändringar i våra metoder eller av juridiska skäl. När vi gör väsentliga ändringar meddelar vi dig via en avisering i appen och uppdaterar datumet "Senast uppdaterad" längst upp på denna sida.
+    </p>
+    <p>
+      Din fortsatta användning av Puls efter att ändringar träder i kraft utgör ett godkännande av den uppdaterade policyn. Vi uppmuntrar dig att regelbundet granska denna sida.
+    </p>
+  </section>
+
+  <!-- 12 -->
+  <section id="sv-contact">
+    <div class="section-header">
+      <div class="section-num">12</div>
+      <h2>Kontakta oss</h2>
+    </div>
+    <p>För frågor, förfrågningar eller funderingar om denna integritetspolicy eller våra datarutiner, hör av dig:</p>
+    <div class="contact-card">
+      <div class="contact-icon">✉️</div>
+      <div>
+        <div class="contact-title">Puls AI — Integritetsteam</div>
+        <div class="contact-sub">Vi svarar på alla integritetsförfrågningar inom 72 timmar på vardagar.</div>
+        <a class="contact-email" href="mailto:support@getpuls.app">support@getpuls.app</a>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /.page -->
+</div><!-- /#content-sv -->
+
+
+<!-- ══════════════════════════════════════════════════════════ FOOTER -->
+<footer>
+  <p>© 2026 Puls AI · <a href="mailto:support@getpuls.app">support@getpuls.app</a></p>
+  <p style="margin-top:6px;">Last updated: May 2026 &nbsp;·&nbsp; Senast uppdaterad: Maj 2026</p>
+</footer>
+
+<script>
+  function setLang(lang) {
+    document.getElementById('content-en').classList.toggle('active', lang === 'en');
+    document.getElementById('content-sv').classList.toggle('active', lang === 'sv');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-sv').classList.toggle('active', lang === 'sv');
+    document.documentElement.lang = lang;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
